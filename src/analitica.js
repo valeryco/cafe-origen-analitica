@@ -4,13 +4,13 @@ function valorVenta(venta) {
 }
 
 function totalVendido(ventas) {
-    let acumuladorTotal = 0; 
+    let Total = 0; 
     for (const venta of ventas) {
         if (venta.cantidad > 0) {
-        acumuladorTotal += valorVenta(venta);
+        Total += valorVenta(venta);
     }
 }
-    return acumuladorTotal;
+    return Total;
 }
 
 function unidadesVendidas(ventas) {
@@ -47,21 +47,21 @@ return mayor;
 
 function ticketPromedio(ventas) {
     let sumaTotal = 0;
-    let contadorValidas = 0; // Patrón Contador
+    let ventasValidas = 0; // Patrón Contador
 
     for (const venta of ventas) {
         if (venta.cantidad > 0) {
         sumaTotal += valorVenta(venta);
-        contadorValidas++; // Incrementamos el contador en 1 por cada venta válida
+        ventasValidas++; // Incrementamos el contador en 1 por cada venta válida
     }
 }
 
   // Caso borde crítico: Si no hay ventas válidas, evitar división por cero (que da NaN)
-    if (contadorValidas === 0) {
+    if (ventasValidas === 0) {
         return 0;
     }
 
-return sumaTotal / contadorValidas;
+return sumaTotal / ventasValidas;
 }
 
 function ventasPorCiudad(ventas, ciudadBuscada) {
@@ -79,6 +79,16 @@ function ventasPorCiudad(ventas, ciudadBuscada) {
 }
 
 return totalCiudad;
+}
+
+function primeraVenta(ventas, contador) {
+    contador.operaciones += 1; // comparación ventas.length === 0
+    if (ventas.length === 0) {
+        return null;
+    }
+
+    contador.operaciones += 1; // acceso directo al primer elemento
+    return ventas[0];
 }
 
 //mini reto 3
@@ -167,6 +177,10 @@ function ventasDelDia(ventas, fechaBuscada) {
         totalUnidades,
         ticketPromedio: ticketProm
     };
+}   
+
+//dia 2
+
 
 function totalVendidoInstrumentado(ventas, contador) { // visita cada venta del arreglo y suma 1 al contador en cada visita y en cada comparacion de cantidad
     let total = 0;
@@ -182,7 +196,7 @@ function totalVendidoInstrumentado(ventas, contador) { // visita cada venta del 
 }
 
 function ventaMayorInstrumentado(ventas, contador){
-    contador.operaciones +=1;//visita un elemento del arreglo
+    contador.operaciones +=1;//comparación ventas.lenght ===0
     if (ventas.length===0){
         return null;
     }
@@ -191,7 +205,9 @@ function ventaMayorInstrumentado(ventas, contador){
     let maxValor=mayor.cantidad * mayor.precio;
 
     for (const venta of ventas) {
-        contador.operaciones += 1;//comparación valorActual>maxValor
+        contador.operaciones += 1;//visita un elemento del arreglo
+        const valorActual=venta.cantidad*venta.precio;
+        contador.operaciones+=1//comparación valorActual>maxValor
         if (valorActual > maxValor){
             maxValor = valorActual;
             mayor = venta
@@ -208,7 +224,7 @@ function totalPorCiudadInstrumentado(ventas, contador){
 
         contador.operaciones +=1;//comparación venta.cantidad>0
         if (venta.cantidad > 0){
-            const limpia = venta.ciudad.trim().toLowerCase;
+            const limpia = venta.ciudad.trim().toLowerCase();
             const ciudad = limpia.charAt(0).toUpperCase() + limpia.slice(1);
 
             contador.operaciones +=1;//comparación para verificar si la ciudad ya existe
@@ -220,39 +236,16 @@ function totalPorCiudadInstrumentado(ventas, contador){
     }
     return acumulado;
 }
-}
 
-/////////////////////////////////////////////////////////////
-// Exportamos las funciones para que puedan ser utilizadas en otros archivos
-module.exports = {
-    valorVenta,
-    totalVendido,
-    unidadesVendidas,
-    ventaMayor,
-    ticketPromedio,
-    ventasPorCiudad,
-    totalVendidoM,
-    unidadesVendidasM,
-    ventasPorCiudadM,
-    totalPorCiudad,
-    unidadesPorProducto,
-    topProductosPorValor,
-    ventasDelDia,
-    totalVendidoInstrumentado,
-    ventaMayorInstrumentado,
-    totalPorCiudadInstrumentado
-};
-
-console.log("================================================")
-
-function totalVendidoInstrumentadoISA(ventas, contador) {
-    let Total = 0; 
-    for (const venta of ventas) {
-        contador.operacion++;
-        Total +=valorVenta(venta)
+function primeraVentaInstrumentado(ventas,contador){
+    contador.operaciones +=1; //comparación ventas.legth ===0
+    if (ventas.length===0){
+        return null;
     }
+    contador.operaciones +=1;//lectura del primer elemento
+    return ventas[0];
 }
-    return Total;
+
 
 /////////////////////////////////////////////////////////////
 // Exportamos las funciones para que puedan ser utilizadas en otros archivos
@@ -273,5 +266,5 @@ module.exports = {
     totalVendidoInstrumentado,
     ventaMayorInstrumentado,
     totalPorCiudadInstrumentado,
-    totalVendidoInstrumentadoISA
+    primeraVentaInstrumentado
 };

@@ -9,23 +9,23 @@ const catalogo = [
 const ciudades = ["Medellín", "Bogotá", "Cali", "Pereira"];
 
 function azarEntre(min,max){
-    return Math.random(Math.random()*(max-min+1))+min;
+    return Math.floor(Math.random()*(max-min+1))+min;
 }
 
 function generarVentas(n){
     const ventas =[];
     const maxCliente=Math.max(1,Math.floor(n/3));
-    for (i=1; i<=n;i++){
+    for (let i=1; i<=n; i++){
         const item =catalogo[azarEntre(0,catalogo.length-1)];
         const ciudad=ciudades[azarEntre(0,ciudades.length-1)];
-        const numClientes=azarEntre(1,maxCliente);
+        const idCliente=azarEntre(1,maxCliente);
         const dia=String(azarEntre(1,30)).padStart(2,"0");//fecha como string, padstart para que si no tiene dos digitos lo llene al inicio con 0, por ejemplo si es 8, lo llene 08
-        const mes=String(azarEntre(1,12)).padEnd(2,"0");
+        const mes=String(azarEntre(1,12)).padStart(2,"0");
 
         ventas.push({
             id:i,
             fecha:`2026-${mes}-${dia}`,
-            cliente:`C${String(numClientes).padStart(2,"0")}`,
+            cliente:`C${String(idCliente).padStart(2,"0")}`,
             producto:item.producto,
             ciudad:ciudad,
             cantidad:azarEntre(1,5),
