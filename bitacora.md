@@ -190,3 +190,32 @@ partiendo de n = 16.000 (918.129 ms):
 
 ### conclusion para la gerente
 el reporte de clientes recurrentes se vuelve lento porque revisa el historial comparando cada venta contra todas las demas y, cada vez que encuentra un cliente repetido, vuelve a revisar toda la lista de clientes ya guardados. con pocas ventas casi no se nota, pero cuando el historial crece las revisiones se multiplican de golpe: si se duplica el numero de ventas, el tiempo de espera sube cerca de cuatro veces. para que el reporte cargue rapido con el historial completo, debemos cambiar este metodo por un conteo directo en un solo recorrido en lugar de comparar ventas entre si.
+
+## Comparación de recorridos y complejidad espacial: totalCiudadCadena vs totalCiudadUnaPasada
+
+### 1. Recorridos y arreglos intermedios
+
+- **totalCiudadCadena(ventas, ciudad):** realiza **4 recorridos** completos sobre los datos (`map` de normalización, `filter` por ciudad y cantidad positiva, `map` para calcular subtotal y `reduce` para sumar) y crea **3 arreglos intermedios** (el del primer `map`, el del `filter` y el del segundo `map`), además del acumulador final.
+  - **Complejidad temporal:** $O(n)$ (con factor constante 4).
+  - **Complejidad espacial adicional:** $O(n)$ en el peor caso (los arreglos intermedios crecen proporcionalmente a $n$).
+- **totalCiudadUnaPasada(ventas, ciudad):** realiza **1 solo recorrido** con `for...of` y crea **0 arreglos intermedios**; solo usa variables escalares (`ciudadObjetivo` y `total`).
+  - **Complejidad temporal:** $O(n)$.
+  - **Complejidad espacial adicional:** $O(1)$ (memoria constante).
+
+### 2. Por qué O(4n) se simplifica a O(n)
+
+En notación Big O analizamos el crecimiento asintótico cuando $n$ se vuelve muy grande y descartamos las constantes multiplicativas. Aunque `totalCiudadCadena` haga 4 pasadas ($4n$), duplicar o multiplicar por 10 el volumen de ventas sigue haciendo que el trabajo crezca de forma lineal con respecto a $n$, no de forma cuadrática ni exponencial. Por eso $O(4n)$ se simplifica a $O(n)$.
+
+### 3. Complejidad espacial adicional de las funciones del motor
+
+| Función / Módulo | Estructura auxiliar | Espacio adicional | Justificación |
+| :--- | :--- | :--- | :--- |
+| `totalVendido`, `unidadesVendidas`, `ticketPromedio`, `totalCiudadUnaPasada` | Variables numéricas y escalares | $O(1)$ | Memoria constante sin importar cuántas ventas haya. |
+| `totalCiudadCadena` | Arreglos intermedios de `map` y `filter` | $O(n)$ | Genera arreglos cuyo tamaño puede escalar con $n$. |
+| `totalPorCiudad` | Objeto acumulador por ciudad | $O(k)$ (acotado a $O(1)$ con ciudades fijas; $O(n)$ en peor caso teórico) | Depende de la cantidad de ciudades distintas (`k`); si cada venta tuviera una ciudad nueva, crecería con $n$. |
+| `unidadesPorProducto`, `topProductosPorValor` | Diccionario por producto y arreglo para ordenar | $O(p)$ (en peor caso $O(n)$) | Guarda entradas por cada producto único (`p`) y arma/ordena un arreglo con ellos. |
+| `clientesRecurrentes` | Arreglo `recurrentes` | $O(n)$ en el peor caso | Si muchos clientes distintos compran más de una vez, el arreglo crece proporcionalmente a $n$. |
+
+### 4. Decisión final para el motor
+
+Dejaré **`totalCiudadUnaPasada`** como implementación principal en el motor analítico. Aunque encadenar `map`, `filter` y `reduce` resulta muy legible en conjuntos pequeños, en un entorno con memoria limitada crear múltiples arreglos intermedios aumenta el consumo de *heap* y el trabajo del *garbage collector* conforme crece el historial. Con `for...of` mantenemos la complejidad lineal $O(n)$ evitando asignaciones intermedias innecesarias y conservando espacio constante $O(1)$.

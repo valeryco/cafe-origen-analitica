@@ -264,6 +264,47 @@ function clientesRecurrentes(ventas) {
   return recurrentes;
 }
 
+//normalizar el nombre de la ciudad para comparar sin importar mayusculas o espacios
+function normalizarCiudad(ciudad){
+    const limpia=ciudad.trim().toLowerCase();
+    return limpia.charAt(0).toUpperCase(1)+limpia.slice(1);
+}
+
+// version 1: encadena map, filter, map y reduce creando arreglos intermedios
+function totalCiudadCadena(ventas, ciudad) {
+  const ciudadObjetivo = normalizarCiudad(ciudad);
+
+  return ventas
+    // 1er recorrido: crea un nuevo arreglo con las ventas normalizadas
+    .map((venta) => ({
+      ...venta,
+      ciudad: normalizarCiudad(venta.ciudad)
+    }))
+    // 2do recorrido: crea un nuevo arreglo solo con la ciudad objetivo y cantidad positiva
+    .filter((venta) => venta.ciudad === ciudadObjetivo && venta.cantidad > 0)
+    // 3er recorrido: crea un nuevo arreglo con el subtotal de cada venta filtrada
+    .map((venta) => venta.cantidad * venta.precio)
+    // 4to recorrido: acumula todos los subtotales en un unico valor numerico
+    .reduce((acumulado, subtotal) => acumulado + subtotal, 0);
+}
+
+// version 2: resuelve todo en un solo ciclo for...of sin arreglos intermedios
+function totalCiudadUnaPasada(ventas, ciudad) {
+  const ciudadObjetivo = normalizarCiudad(ciudad);
+  let total = 0;
+
+  for (const venta of ventas) {
+    if (
+      venta.cantidad > 0 &&
+      normalizarCiudad(venta.ciudad) === ciudadObjetivo
+    ) {
+      total += venta.cantidad * venta.precio;
+    }
+  }
+
+  return total;
+}
+
 
 /////////////////////////////////////////////////////////////
 // Exportamos las funciones para que puedan ser utilizadas en otros archivos
@@ -285,5 +326,7 @@ module.exports = {
     ventaMayorInstrumentado,
     totalPorCiudadInstrumentado,
     primeraVentaInstrumentado,
-    clientesRecurrentes
+    clientesRecurrentes,
+    totalCiudadCadena,
+    totalCiudadUnaPasada
 };
