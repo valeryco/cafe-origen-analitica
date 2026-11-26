@@ -1,3 +1,4 @@
+// mini reto 2
 function valorVenta(venta) {
   return venta.cantidad * venta.precio;
 }
@@ -79,6 +80,8 @@ function ventasPorCiudad(ventas, ciudadBuscada) {
 
 return totalCiudad;
 }
+
+//mini reto 3
 
 //total vendido con filter y reduce
 function totalVendidoM(ventas) {
@@ -240,3 +243,35 @@ module.exports = {
     totalPorCiudadInstrumentado
 };
 
+console.log("================================================")
+
+function totalVendidoInstrumentadoISA(ventas, contador) {
+    let Total = 0; 
+    for (const venta of ventas) {
+        contador.operacion++;
+        Total +=valorVenta(venta)
+    }
+}
+    return Total;
+
+/////////////////////////////////////////////////////////////
+// Exportamos las funciones para que puedan ser utilizadas en otros archivos
+module.exports = {
+    valorVenta,
+    totalVendido,
+    unidadesVendidas,
+    ventaMayor,
+    ticketPromedio,
+    ventasPorCiudad,
+    totalVendidoM,
+    unidadesVendidasM,
+    ventasPorCiudadM,
+    totalPorCiudad,
+    unidadesPorProducto,
+    topProductosPorValor,
+    ventasDelDia,
+    totalVendidoInstrumentado,
+    ventaMayorInstrumentado,
+    totalPorCiudadInstrumentado,
+    totalVendidoInstrumentadoISA
+};
