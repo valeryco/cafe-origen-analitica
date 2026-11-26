@@ -246,6 +246,24 @@ function primeraVentaInstrumentado(ventas,contador){
     return ventas[0];
 }
 
+// identifica clientes que realizaron mas de una compra usando ciclos anidados
+function clientesRecurrentes(ventas) {
+  const recurrentes = [];
+
+  for (let i = 0; i < ventas.length; i++) {
+    for (let j = i + 1; j < ventas.length; j++) {
+      if (
+        ventas[i].cliente === ventas[j].cliente &&
+        !recurrentes.includes(ventas[i].cliente)
+      ) {
+        recurrentes.push(ventas[i].cliente);
+      }
+    }
+  }
+
+  return recurrentes;
+}
+
 
 /////////////////////////////////////////////////////////////
 // Exportamos las funciones para que puedan ser utilizadas en otros archivos
@@ -266,5 +284,6 @@ module.exports = {
     totalVendidoInstrumentado,
     ventaMayorInstrumentado,
     totalPorCiudadInstrumentado,
-    primeraVentaInstrumentado
+    primeraVentaInstrumentado,
+    clientesRecurrentes
 };

@@ -6,7 +6,8 @@ const {
     totalPorCiudad,
     unidadesPorProducto,
     topProductosPorValor,
-    ventasDelDia
+    ventasDelDia,
+    clientesRecurrentes
 } = require('./analitica');
 
 // Imprime el encabezado principal del reporte gerencial indicando la version actual del motor
@@ -58,3 +59,10 @@ console.log(`dia con ventas (${diaConVentas.fecha}): transacciones ${diaConVenta
 // Consulta un dia sin actividad comercial para verificar la robustez ante datos vacios (evitando NaN)
 const diaSinVentas = ventasDelDia(ventas, "2026-09-10");
 console.log(`dia sin ventas (${diaSinVentas.fecha}): transacciones ${diaSinVentas.transacciones}, total $${diaSinVentas.totalDinero.toLocaleString("es-CO")}`);
+
+// seccion de clientes recurrentes para validar el resultado con los datos base
+console.log("\nclientes recurrentes");
+// ejecuta la funcion sobre el arreglo ventas y guarda los clientes repetidos
+const recurrentes = clientesRecurrentes(ventas);
+// muestra en consola los clientes recurrentes separados por coma o el arreglo completo
+console.log(recurrentes.join(", "));
