@@ -494,6 +494,40 @@ function primerClienteUnico(ventas) {
     return null;
 }
 
+// Encuentra la mejor semana sumando cada bloque desde cero
+function mejorSemanaBruta(dias, k) {
+
+    // Validamos que exista una ventana válida
+    if (k <= 0 || k > dias.length) {
+        return null;
+    }
+
+    let mejorTotal = -Infinity;
+    let mejorInicio = 0;
+
+    // Recorremos todas las posiciones donde puede iniciar una semana
+    for (let i = 0; i <= dias.length - k; i++) {
+
+        let total = 0;
+
+        // Sumamos nuevamente los k días de esa semana
+        for (let j = i; j < i + k; j++) {
+            total += dias[j];
+        }
+
+        // Comparamos el total encontrado con el máximo actual
+        if (total > mejorTotal) {
+            mejorTotal = total;
+            mejorInicio = i;
+        }
+    }
+
+    return {
+        total: mejorTotal,
+        diaInicio: mejorInicio + 1
+    };
+}
+
 
 /////////////////////////////////////////////////////////////
 // Exportamos las funciones para que puedan ser utilizadas en otros archivos
@@ -524,5 +558,6 @@ module.exports = {
     comboRegalo,
     comboRegaloMap,
     productoEstrellaPorCiudad,
-    primerClienteUnico
+    primerClienteUnico,
+    mejorSemanaBruta
 };
