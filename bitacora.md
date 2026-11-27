@@ -153,17 +153,24 @@ si el tamano de entrada n se multiplica por 10 (de 100 a 1.000, de 1.000 a 10.00
 
 ### Traza manual (n = 5) y formula general
 
-con un arreglo de 5 ventas (indices 0, 1, 2, 3 y 4):
-- i = 0 -> j recorre 1, 2, 3, 4 (4 comparaciones)
-- i = 1 -> j recorre 2, 3, 4 (3 comparaciones)
-- i = 2 -> j recorre 3, 4 (2 comparaciones)
-- i = 3 -> j recorre 4 (1 comparacion)
-- i = 4 -> j no entra (0 comparaciones)
+Se utilizaron 5 ventas:
+
+C01, C02, C01, C03, C02.
+
+El algoritmo realizó las siguientes comparaciones:
+
+4 + 3 + 2 + 1 = 10.
+
+Los clientes recurrentes encontrados fueron C01 y C02.
+
+Generalización
+Con n ventas, el número de comparaciones entre pares es:
+
+n * (n - 1) / 2.
+
+Esto representa un crecimiento cuadrático O(n²).
 
 total para n = 5: 4 + 3 + 2 + 1 = 10 comparaciones.
-
-generalizacion para n ventas:
-la cantidad de comparaciones entre pares es (n * (n - 1)) / 2, lo que equivale a (n^2 - n) / 2. al crecer n, el termino dominante es n^2, por lo que la estructura de ciclos anidados tiene complejidad cuadratica O(n^2).
 
 ### Medicion de tiempos (console.time / console.timeEnd)
 

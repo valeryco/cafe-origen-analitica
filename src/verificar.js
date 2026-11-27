@@ -8,9 +8,12 @@ const {
     ventasPorCiudadM,
     totalPorCiudad,
     unidadesPorProducto,
-    topProductosPorValor
+    topProductosPorValor,
+    clientesRecurrentes
 } = require('./analitica');
 
+// importa el generador de ventas de tamano n
+const generarVentas  = require("./generador");
 console.log("===Verificación: Ciclos vs Métodos===\n");
 
 // 1. Comparar totalVendido (Ciclo vs Método)
@@ -31,10 +34,12 @@ console.log(`ventasPorCiudad -> Ciclo: ${resCiclo3} | Método: ${resMetodo3} =>`
 console.log("\n=== Pruebas de agrupaciones y ranking ===\n");
 
 console.log("\n1. Total por Ciudad (Diccionario normalizado):");
-console.log(totalPorCiudad(ventas));
+console.table(totalPorCiudad(ventas));
 
 console.log("\n2. Unidades por Producto:");
-console.log(unidadesPorProducto(ventas));
+console.table(unidadesPorProducto(ventas));
 
 console.log("\n3. Top 3 Productos que más dinero generaron:");
-console.log(topProductosPorValor(ventas, 3));
+console.table(topProductosPorValor(ventas, 3));
+
+console.log("clientes recurrentes: ",clientesRecurrentes(ventas));

@@ -37,3 +37,4 @@ for (const n of muestra){
 
 // imprime la tabla comparativa en consola
 console.table(tabla);
+
