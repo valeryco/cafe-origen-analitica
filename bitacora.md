@@ -176,13 +176,12 @@ total para n = 5: 4 + 3 + 2 + 1 = 10 comparaciones.
 
 #### medicion de tiempos (n = 1.000 a 16.000)
 
-| n | tiempo_ms (tabla) | crecimiento vs anterior |
-| :--- | :--- | :--- |
-| 1.000 | 8.701 | - |
-| 2.000 | 12.791 | ~1.47x |
-| 4.000 | 58.049 | ~4.54x |
-| 8.000 | 258.600 | ~4.45x |
-| 16.000 | 918.129 | ~3.55x |
+Tamaño del array     |    Tiempo de ejecución
+1.000                |       7.747 ms 
+2.000                |       13.936 ms
+4.000                |       53.310 ms
+8.000                |       240.007 ms
+16.000               |      966.240 ms
 
 ### analisis al duplicar n y relacion con O(n^2)
 cuando n se duplica, el tiempo crece aproximadamente por un factor de 4 (en los tramos estables de 2.000 a 8.000 sube cerca de 4.5x y de 8.000 a 16.000 cerca de 3.55x). esto refleja la complejidad cuadratica O(n^2) de los ciclos anidados.
@@ -192,8 +191,8 @@ partiendo de n = 16.000 (918.129 ms):
 - 100.000 ventas: factor (100.000 / 16.000)^2 = 39,0625 -> ~35.864 ms (~35,9 segundos). al ser menor a 2 minutos, cumple la condicion para poder probarse.
 - 1.000.000 de ventas: factor (1.000.000 / 16.000)^2 = 3.906,25 -> ~3.586.441 ms (~59,8 minutos).
 
-### costo oculto: recurrentes.includes() en el peor caso
-!recurrentes.includes(ventas[i].cliente) recorre secuencialmente el arreglo recurrentes en cada evaluacion. en el peor caso (cuando hay muchos clientes distintos con compras repetidas y recurrentes crece hasta un tamano proporcional a n), esa busqueda lineal de hasta O(n) dentro de los dos ciclos anidados eleva el peor caso teorico hasta O(n^3).
+### Costo oculto de includes()
+El método includes() busca un elemento dentro del arreglo recurrentes. Para realizar esta búsqueda puede tener que revisar varios elementos. Por lo tanto, además de las comparaciones de los ciclos for, también debemos considerar el costo de buscar clientes repetidos. En el peor caso, estas búsquedas pueden incrementar considerablemente el trabajo realizado por el algoritmo.
 
 ### conclusion para la gerente
 el reporte de clientes recurrentes se vuelve lento porque revisa el historial comparando cada venta contra todas las demas y, cada vez que encuentra un cliente repetido, vuelve a revisar toda la lista de clientes ya guardados. con pocas ventas casi no se nota, pero cuando el historial crece las revisiones se multiplican de golpe: si se duplica el numero de ventas, el tiempo de espera sube cerca de cuatro veces. para que el reporte cargue rapido con el historial completo, debemos cambiar este metodo por un conteo directo en un solo recorrido en lugar de comparar ventas entre si.
