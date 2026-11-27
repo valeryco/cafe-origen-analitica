@@ -199,29 +199,41 @@ el reporte de clientes recurrentes se vuelve lento porque revisa el historial co
 
 ## Comparación de recorridos y complejidad espacial: totalCiudadCadena vs totalCiudadUnaPasada
 
-### 1. Recorridos y arreglos intermedios
+### Comparación de implementaciones
+Se desarrollaron dos funciones para calcular el total vendido por ciudad.
 
-- **totalCiudadCadena(ventas, ciudad):** realiza **4 recorridos** completos sobre los datos (`map` de normalización, `filter` por ciudad y cantidad positiva, `map` para calcular subtotal y `reduce` para sumar) y crea **3 arreglos intermedios** (el del primer `map`, el del `filter` y el del segundo `map`), además del acumulador final.
-  - **Complejidad temporal:** $O(n)$ (con factor constante 4).
-  - **Complejidad espacial adicional:** $O(n)$ en el peor caso (los arreglos intermedios crecen proporcionalmente a $n$).
-- **totalCiudadUnaPasada(ventas, ciudad):** realiza **1 solo recorrido** con `for...of` y crea **0 arreglos intermedios**; solo usa variables escalares (`ciudadObjetivo` y `total`).
-  - **Complejidad temporal:** $O(n)$.
-  - **Complejidad espacial adicional:** $O(1)$ (memoria constante).
+- totalCiudadCadena: utiliza dos métodos map, un filter y un reduce.
+- totalCiudadUnaPasada: utiliza un único ciclo for y un acumulador.
 
-### 2. Por qué O(4n) se simplifica a O(n)
+Ambas funciones deben devolver el mismo resultado para las mismas ventas y ciudad.
 
-En notación Big O analizamos el crecimiento asintótico cuando $n$ se vuelve muy grande y descartamos las constantes multiplicativas. Aunque `totalCiudadCadena` haga 4 pasadas ($4n$), duplicar o multiplicar por 10 el volumen de ventas sigue haciendo que el trabajo crezca de forma lineal con respecto a $n$, no de forma cuadrática ni exponencial. Por eso $O(4n)$ se simplifica a $O(n)$.
+### Recorridos y arreglos creados
+Versión encadenada:
+Realiza cuatro recorridos completos como máximo.
+Crea tres arreglos intermedios.
+Su complejidad temporal es O(n).
+Su complejidad espacial es O(n).
 
-### 3. Complejidad espacial adicional de las funciones del motor
+Versión de una pasada:
+Realiza un único recorrido.
+No crea arreglos intermedios.
+Su complejidad temporal es O(n).
+Su complejidad espacial adicional es O(1).
 
-| Función / Módulo | Estructura auxiliar | Espacio adicional | Justificación |
-| :--- | :--- | :--- | :--- |
-| `totalVendido`, `unidadesVendidas`, `ticketPromedio`, `totalCiudadUnaPasada` | Variables numéricas y escalares | $O(1)$ | Memoria constante sin importar cuántas ventas haya. |
-| `totalCiudadCadena` | Arreglos intermedios de `map` y `filter` | $O(n)$ | Genera arreglos cuyo tamaño puede escalar con $n$. |
-| `totalPorCiudad` | Objeto acumulador por ciudad | $O(k)$ (acotado a $O(1)$ con ciudades fijas; $O(n)$ en peor caso teórico) | Depende de la cantidad de ciudades distintas (`k`); si cada venta tuviera una ciudad nueva, crecería con $n$. |
-| `unidadesPorProducto`, `topProductosPorValor` | Diccionario por producto y arreglo para ordenar | $O(p)$ (en peor caso $O(n)$) | Guarda entradas por cada producto único (`p`) y arma/ordena un arreglo con ellos. |
-| `clientesRecurrentes` | Arreglo `recurrentes` | $O(n)$ en el peor caso | Si muchos clientes distintos compran más de una vez, el arreglo crece proporcionalmente a $n$. |
+### Análisis temporal
+Aunque la versión encadenada realiza cuatro recorridos, su complejidad temporal sigue siendo O(n).
+Esto sucede porque Big O elimina las constantes. Por lo tanto, O(4n) se simplifica a O(n).
+La versión de una pasada también es O(n), pero realiza menos trabajo al recorrer los datos una sola vez.
 
-### 4. Decisión final para el motor
+### Análisis espacial
+La versión encadenada necesita memoria adicional para almacenar los arreglos que generan los métodos map y filter.
+La versión de una pasada solamente utiliza variables temporales y un acumulador, por lo que su memoria adicional es constante.
 
-Dejaré **`totalCiudadUnaPasada`** como implementación principal en el motor analítico. Aunque encadenar `map`, `filter` y `reduce` resulta muy legible en conjuntos pequeños, en un entorno con memoria limitada crear múltiples arreglos intermedios aumenta el consumo de *heap* y el trabajo del *garbage collector* conforme crece el historial. Con `for...of` mantenemos la complejidad lineal $O(n)$ evitando asignaciones intermedias innecesarias y conservando espacio constante $O(1)$.
+### Clasificación de las funciones del motor
+Las funciones que trabajan con acumuladores y variables temporales, sin crear estructuras adicionales proporcionales a las ventas, tienen complejidad espacial O(1).
+Las funciones que crean arreglos, agrupaciones o estructuras que almacenan resultados tienen complejidad espacial O(n) en el peor caso.
+Se debe prestar especial atención a totalPorCiudad, que utiliza filter, y a topProductosPorValor, que necesita almacenar y ordenar información de los productos.
+Decisión técnica
+Se conservará totalCiudadUnaPasada en el motor porque permite obtener el mismo resultado con un solo recorrido y sin crear arreglos intermedios.
+Aunque la versión encadenada es más fácil de leer, la versión de una pasada utiliza menos memoria adicional. Esta característica es importante cuando la plataforma procesa grandes cantidades de ventas y cuenta con recursos de memoria limitados.
+La decisión prioriza el aprovechamiento de recursos sin cambiar el resultado esperado.
